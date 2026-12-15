@@ -2,6 +2,8 @@
 
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit?utm_source=badge)
 
+[Project page](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/) · [Getting started](#quick-start) · [Issues](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues)
+
 **Master, split, tag, and ship your tracks from the terminal, your AI agent, or straight out of REAPER.**
 
 A CLI, an MCP server, and a REAPER suite for [SoundBoost.ai](https://soundboost.ai), plus a local DSP engine that does the release-prep grunt work offline for free.
