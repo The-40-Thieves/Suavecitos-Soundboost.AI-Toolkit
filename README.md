@@ -1,5 +1,7 @@
 # Suavecito's SoundBoost.ai Toolkit
 
+[![Suavecitos-Soundboost.AI-Toolkit project overview](https://the40thieves.dev/og/card/suavecitos-soundboost-ai-toolkit.svg?v=glass-1)](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/)
+
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit?utm_source=badge)
 
 [Project page](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/) · [Getting started](#quick-start) · [Issues](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues)
