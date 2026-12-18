@@ -46,6 +46,8 @@ Cloud features use your own SoundBoost account and plan. Nothing here unlocks an
 
 ## Quick start
 
+This is an unofficial client. Start with a local file. The audit below needs no account token. For service operations, follow [Auth & config](#auth--config) and keep credentials out of project files.
+
 Requires **Python 3.12+**.
 
 ```bash
