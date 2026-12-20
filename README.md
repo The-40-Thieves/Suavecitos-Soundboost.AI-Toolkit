@@ -4,7 +4,7 @@
 
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit?utm_source=badge)
 
-[Project page](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/) · [Getting started](#quick-start) · [Issues](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues)
+[Project page](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/) · [Getting started](#quick-start) · [Documentation](docs/index.mdx) · [Offline audit](docs/first-audit.mdx) · [Issues](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues)
 
 **Master, split, tag, and ship your tracks from the terminal, your AI agent, or straight out of REAPER.**
 

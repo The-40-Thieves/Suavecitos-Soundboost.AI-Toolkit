@@ -1,0 +1,48 @@
+---
+title: "Audit a mix offline"
+description: "Read a loudness report, find a peak in your session and compare a revised export."
+---
+
+Export the entire mix to a stereo WAV. Use a file you can play back locally and call it `mix.wav` for this example. The audit reads the file without changing it or uploading it.
+
+## Measure the export
+
+Run these commands from the folder containing the file, with the [virtual environment active](/getting-started).
+
+```bash
+soundboost audit "mix.wav"
+soundboost audit "mix.wav" --json
+```
+
+The first command shows a human-readable report. The second returns the measurements as JSON. Here are selected fields from an eight-second stereo test tone at 48 kHz. Your mix will produce different numbers.
+
+```json
+{
+  "sample_rate": 48000,
+  "integrated_lufs": -16.64,
+  "true_peak_dbtp": -15.91,
+  "true_peak_time_sec": 0.031,
+  "release_ready_heuristic": true
+}
+```
+
+## Decide what to change
+
+| Measurement | How to use it |
+| --- | --- |
+| `integrated_lufs` | Compare average perceived loudness across the full song. Use short-term and momentary readings for individual passages. |
+| `true_peak_dbtp` and `true_peak_time_sec` | Jump to the reported time in the session and listen for an isolated transient. Compare the level to your delivery ceiling. |
+| `stereo_correlation` | If the value approaches zero or goes negative, listen in mono for disappearing vocals, bass or effects. |
+| `streaming_penalties` | Compare modeled gain changes and peak warnings by service. Actual playback depends on the listener's settings. |
+
+The toolkit sets `release_ready_heuristic` to true for sample rates of 44.1, 48, 88.2 or 96 kHz, integrated loudness from −18 to −6 LUFS, true peak at or below −0.8 dBTP and nonnegative stereo correlation. A service can still flag a stricter ceiling. Always check the delivery specification.
+
+## Check the revision
+
+For example, if a snare hit peaks at −0.3 dBTP and you need −1 dBTP, inspect that hit and adjust the limiter or track level. Export a new file and keep the original for comparison.
+
+```bash
+soundboost audit "mix-v2.wav" --json
+```
+
+Compare both peak and loudness, then listen at matched volume. Once satisfied, [tag a delivery copy](/cli) or [run the audit from an agent](/mcp).

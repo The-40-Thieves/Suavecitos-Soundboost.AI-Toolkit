@@ -1,0 +1,38 @@
+---
+title: "Troubleshooting"
+description: "Isolate installation, file access, account and REAPER problems before retrying a job."
+---
+
+## The shell cannot find soundboost
+
+From the checkout, reactivate the [virtual environment](/getting-started), then run these checks.
+
+```bash
+python --version
+python -m pip --version
+python -m soundboost_toolkit.cli --help
+```
+
+Check for Python 3.12 or newer and a pip path inside `.venv`. If activation is unavailable on Windows, run `.\.venv\Scripts\soundboost.exe --help` directly after installation.
+
+## The audit fails or sounds wrong
+
+Confirm the file plays locally and contains the full export. Try an uncompressed stereo WAV and quote paths with spaces. If the [report](/first-audit) passes but the mix loses elements in mono, listen to the affected section before relying on the summary flag.
+
+## The CLI works but the agent cannot read the file
+
+Check the absolute path on the server machine. A shortcut or symlink can resolve outside the allowed directory. Put a copy in a normal, non-hidden export folder within `SOUNDBOOST_ALLOWED_DIRS` and restart the server after changing the environment. Keep the allowlist narrow.
+
+If you see only five tools, use [tool discovery](/mcp). The audit is available immediately.
+
+## A cloud job failed or seems stuck
+
+Check `soundboost auth status` and verify account access. An environment token takes priority over saved credentials. Check whether the ID belongs to Mastering or Studio, then [query job status](/mastering) before trying another upload or starting another billable operation.
+
+## REAPER cannot find the effects or daemon
+
+Compare the resource folder opened by REAPER with `soundboost reaper inspect`. Check the installed files in that profile and restart REAPER. A copied script only runs when loaded or started by a hook. For a [manual session](/reaper), run the daemon from the Actions list before checking status.
+
+## Report a toolkit bug
+
+[Open a GitHub issue](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues) with the operating system, Python version, toolkit revision, redacted command and exact error. Use a short reproducible test signal where possible. Remove tokens, private paths, account data, signed URLs and unreleased recordings.

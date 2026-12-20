@@ -1,0 +1,64 @@
+---
+title: "CLI reference"
+description: "Find a command by task and see which operations can write files or contact a service."
+---
+
+Run `soundboost --help` for the installed command list. Add `--help` after a command, as in `soundboost master --help`, to see its actions and options without starting a job.
+
+## Work offline
+
+| Command | Purpose |
+| --- | --- |
+| `audit` | Measure loudness, true peak and stereo correlation for a local export. |
+| `tags` | Inspect metadata or write supplied fields to MP3, FLAC or WAV. |
+| `mp3-inspect` | Inspect MP3 frame headers and gapless playback metadata. |
+| `specs` | Print the toolkit's bundled specifications. |
+| `grid` | Transpose chords and calculate timing. |
+| `voicings` | Display instrument fingerings for a progression. |
+| `mv-budget` | Estimate a video retake budget from quoted credits. |
+
+### Tag a delivery copy
+
+Writing tags changes the file in place. Make a separate copy of your approved WAV named `delivery.wav`. Read it before and after the edit.
+
+```bash
+soundboost tags "delivery.wav"
+soundboost tags "delivery.wav" --title "Night Train" --artist "River Lane"
+soundboost tags "delivery.wav"
+```
+
+Verify the title and artist in the final output. For release metadata, use `--isrc` with your assigned code and `--cover` with a local image.
+
+### Try a progression
+
+```bash
+soundboost grid --chords "Cm,Ab,Eb,Bb" --semitones 2
+soundboost voicings "Cm,Ab,Eb,Bb" --instrument guitar
+```
+
+The first command transposes the chords up two semitones. The second shows guitar shapes for the original progression.
+
+## Connect local tools
+
+| Command | Purpose |
+| --- | --- |
+| `reaper-install` | Copy [REAPER assets](/reaper) into the selected resource directory. |
+| `reaper` | Inspect a profile, configure live control or act on the running session. |
+| `serve-mcp` | Start the [MCP server](/mcp). Individual tools may write files or contact SoundBoost. |
+
+## Use an account or remote service
+
+Check [credentials and entitlements](/account) before starting remote work. Uploads send content off the machine and processing can consume credits.
+
+| Command | Purpose |
+| --- | --- |
+| `auth` | Check local credential state, sign in or sign out. |
+| `account` | Read account details, entitlements and billing information. |
+| `ingest` | Import tracks or list ready Studio originals. |
+| `master` | Upload, [master one track](/mastering) or check a job. |
+| `bulk-master` | Manage batches of tracks. |
+| `studio` | Separate stems, clean vocals or retrieve chords and lyrics. |
+| `converta` | Query formats or request a conversion. |
+| `shifter` | Export pitch-shifted or time-stretched audio. |
+| `prompt-eq` | Submit a mastering prompt for EQ settings. |
+| `shoots` | Work with video projects, clips and director messages. |

@@ -1,0 +1,50 @@
+---
+title: "Install the REAPER tools"
+description: "Stage effects and scripts, install them in the correct REAPER profile and choose whether to enable live control."
+---
+
+The default installer copies files. You can use the EQ and FX chains without a SoundBoost account or a live bridge.
+
+## Preview the files
+
+From a writable directory, choose a new folder for inspection. This command creates files there.
+
+```bash
+soundboost reaper-install --reaper-dir "./reaper-preview"
+```
+
+Check for the EQ under `Effects/Suavecito`, 12 presets under `FXChains` and two Lua scripts under `Scripts/Suavecito`. The default install leaves `REAPER.ini` and `Scripts/__startup.lua` alone.
+
+## Install into a profile
+
+1. In REAPER, open **Options → Show REAPER resource path in explorer/finder**. Note the folder, especially for a portable installation.
+2. Run `soundboost reaper inspect` and compare the detected location with the open folder. Close REAPER and back up the profile before replacing any existing assets.
+3. Replace the path below with the resource folder you confirmed.
+
+```bash
+soundboost reaper-install --reaper-dir "/path/to/REAPER"
+```
+
+Reopen REAPER in a test project. Look for Suavecito in the FX browser. To import stems manually, open the Actions list, load `Scripts/Suavecito/Suavecito_SoundBoost_Stem_Import.lua` as a ReaScript and run it.
+
+## Optional live control
+
+For a single session, load and run `Suavecito_Live_Bridge_Daemon.lua` from the same directory. With REAPER running, check the IPC daemon entry in the status report.
+
+```bash
+soundboost reaper status
+```
+
+Only opt into persistent changes if needed. Close REAPER before changing startup or configuration files.
+
+| Option | Effect |
+| --- | --- |
+| `reaper-install --enable-daemon` | Adds a hook to `Scripts/__startup.lua` so the daemon starts with REAPER. |
+| `reaper-install --configure-bridge` | Updates `REAPER.ini` and creates a timestamped backup of an existing configuration. |
+| `reaper install --configure-bridge` with `--enable-osc` or `--enable-web` | Enables the corresponding network control surface. |
+
+<Warning>
+  Network control can expose your session to other machines. The web surface may have no password. Leave these options off for local use.
+</Warning>
+
+To undo a persistent change, close REAPER and restore the affected files from your profile backup. See [troubleshooting](/troubleshooting) if the effects or daemon are missing.
