@@ -1,0 +1,37 @@
+---
+title: "SoundBoost.ai Toolkit"
+sidebarTitle: "Overview"
+description: "Check a mix on your own machine, connect a coding agent or work inside REAPER."
+---
+
+Start with a stereo export. The toolkit can measure loudness, locate a peak and check the stereo image without sending the recording anywhere. The same analysis is available from the terminal and through the Model Context Protocol (MCP).
+
+<Note>
+  This is an independent community project. For toolkit bugs, [open an issue on GitHub](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit/issues). SoundBoost.ai does not maintain this integration.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Install the toolkit" icon="terminal" href="/getting-started">
+    Set up Python and check the command line.
+  </Card>
+  <Card title="Audit a mix offline" icon="waveform-lines" href="/first-audit">
+    Find the loudest peak and check a second export.
+  </Card>
+  <Card title="Connect an MCP client" icon="plug" href="/mcp">
+    Limit access to an export folder and run the audit from a client.
+  </Card>
+  <Card title="Install REAPER tools" icon="sliders" href="/reaper">
+    Preview the effects and scripts before changing a workstation.
+  </Card>
+</CardGroup>
+
+## Where your audio goes
+
+| Task | What it uses |
+| --- | --- |
+| Measure loudness, read tags or transpose chords | Local files and computation. No account required. |
+| Edit tags or install REAPER assets | Local writes. Use a copy or a staging folder first. |
+| Ask an agent to audit a file | A local server. Your client may share paths and results with its model provider. |
+| Request cloud mastering or stem separation | A SoundBoost account and network access. Service limits or charges may apply. |
+
+For a remote job, review [account setup](/account) and [cloud mastering](/mastering) first. The [command reference](/cli) lists the available tools by task.

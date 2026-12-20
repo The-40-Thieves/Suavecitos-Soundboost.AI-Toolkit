@@ -1,0 +1,73 @@
+---
+title: "Connect an MCP client"
+description: "Launch the local server over stdio, choose a file boundary and discover additional tools."
+---
+
+[Install the toolkit](/getting-started), then copy a test export to a dedicated folder. Use an absolute path on the machine running the server. You do not need a SoundBoost login for the loudness check.
+
+## Configure a local server
+
+For clients that use `mcpServers`, merge the following entry into the existing configuration. Replace both paths. Other clients can use the same executable and environment variable in their server settings.
+
+<Tabs>
+  <Tab title="Windows">
+    ```json
+    {
+      "mcpServers": {
+        "soundboost": {
+          "command": "C:/tools/Suavecitos-Soundboost.AI-Toolkit/.venv/Scripts/soundboost-mcp.exe",
+          "env": {
+            "SOUNDBOOST_ALLOWED_DIRS": "C:/Users/Alex/Music/exports"
+          }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="macOS and Linux">
+    ```json
+    {
+      "mcpServers": {
+        "soundboost": {
+          "command": "/Users/alex/tools/Suavecitos-Soundboost.AI-Toolkit/.venv/bin/soundboost-mcp",
+          "env": {
+            "SOUNDBOOST_ALLOWED_DIRS": "/Users/alex/Music/exports"
+          }
+        }
+      }
+    }
+    ```
+    On Linux, replace `/Users/alex` with your home directory, such as `/home/alex`.
+  </Tab>
+</Tabs>
+
+Set `SOUNDBOOST_ALLOWED_DIRS` explicitly to restrict file operations to the intended folders. Separate multiple roots with a semicolon on Windows or a colon on macOS and Linux. Avoid granting access to an entire home directory.
+
+<Warning>
+  A local server can still return paths and measurements to a remote model through your client. Review tool calls, especially writes, uploads and account operations. Keep credentials out of client configuration and prompts.
+</Warning>
+
+## Verify a measurement
+
+Restart the connection and list tools. The default server exposes five entry tools. Select `audit_audio_loudness_and_release_readiness` and pass one absolute path inside the allowed folder.
+
+```json
+{
+  "file_path": "C:/Users/Alex/Music/exports/mix.wav"
+}
+```
+
+On macOS or Linux, substitute the path from your configuration. Compare `integrated_lufs` and `true_peak_dbtp` with the [CLI audit](/first-audit) of the same export.
+
+## Discover more tools
+
+Call `soundboost_discover_tools` with one input at a time.
+
+| Goal | JSON input |
+| --- | --- |
+| List packs and their current state | `{"action":"catalog"}` |
+| Find and activate matching tools | `{"action":"search","query":"chord voicings"}` |
+| Enable the free tools pack | `{"action":"activate_pack","pack":"free_tools"}` |
+| Return to the entry tools | `{"action":"reset"}` |
+
+Refresh the client's tool list if it misses a change. For clients that only load tools at startup, use the virtual environment's `soundboost` executable with `["serve-mcp", "--discovery", "all"]` as its arguments. Keep the same directory restrictions. Discovery controls which tools appear. It does not grant account access or authorize spending.

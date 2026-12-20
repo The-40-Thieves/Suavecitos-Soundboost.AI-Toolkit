@@ -1,0 +1,46 @@
+---
+title: "Manage a SoundBoost account"
+description: "Sign in for cloud work, check access and remove saved credentials."
+---
+
+Skip this page if you only need [offline analysis](/first-audit). To use a remote service, check which credential source is active before signing in.
+
+```bash
+soundboost auth status
+```
+
+## Sign in locally
+
+```bash
+soundboost auth browser-login
+```
+
+The command opens a local sign-in page on `127.0.0.1` using port `8765` by default. Verify the address before entering a SoundBoost token. If the port is busy, use `soundboost auth browser-login --port 8766`.
+
+Google sign-in requires your own desktop OAuth client. Provide `SOUNDBOOST_GOOGLE_CLIENT_ID` and, if issued, `SOUNDBOOST_GOOGLE_CLIENT_SECRET` through your local environment. Without that setup, use the token form on the local page.
+
+## Verify access
+
+```bash
+soundboost auth status
+soundboost account entitlements
+```
+
+The first command reports local credential state. The second contacts SoundBoost to check the account's access. Review your current plan and credits before [starting a job](/mastering).
+
+## Understand credential storage
+
+The toolkit looks for `SOUNDBOOST_ACCESS_TOKEN` first, then the operating system keyring, then `~/.soundboost/credentials.json`.
+
+<Warning>
+  If the keyring is unavailable, saved credentials can fall back to a plaintext file. Use a working keyring on shared machines. Never commit tokens, paste them into an issue or pass them through agent messages.
+</Warning>
+
+## Sign out
+
+```bash
+soundboost auth logout
+soundboost auth status
+```
+
+Logout clears stored credentials. If your shell or client supplies `SOUNDBOOST_ACCESS_TOKEN`, remove it from that environment and restart the client as well.

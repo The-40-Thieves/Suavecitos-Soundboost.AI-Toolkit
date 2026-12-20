@@ -1,0 +1,43 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "SoundBoost.ai Toolkit",
+  "colors": {
+    "primary": "#B51E33",
+    "light": "#E8C587",
+    "dark": "#805008"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": [
+          "index",
+          "getting-started",
+          "first-audit"
+        ]
+      },
+      {
+        "group": "Integrations",
+        "pages": [
+          "mcp",
+          "reaper"
+        ]
+      },
+      {
+        "group": "SoundBoost cloud",
+        "pages": [
+          "account",
+          "mastering"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "cli",
+          "troubleshooting"
+        ]
+      }
+    ]
+  }
+}

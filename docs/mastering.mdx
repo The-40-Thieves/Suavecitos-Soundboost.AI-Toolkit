@@ -1,0 +1,59 @@
+---
+title: "Master a track or separate stems"
+description: "Send an approved export to SoundBoost, track the correct job ID and check the result locally."
+---
+
+<Warning>
+  These workflows send audio to SoundBoost. Processing may use credits or require a paid plan. Confirm the account, cost and permission to upload the recording before proceeding.
+</Warning>
+
+[Check account access](/account) and [audit the original](/first-audit). Keep a copy of the report. Choose the workflow you need below. Mastering tracks and Studio originals use different identifiers.
+
+## Master one track
+
+Upload once and save the track ID from the response.
+
+```bash
+soundboost master upload --file "mix.wav"
+```
+
+Replace `42` with that mastering track ID. This command starts a remote job using the pop preset.
+
+```bash
+soundboost master master --track-id 42 --mode preset --preset pop
+```
+
+The first `master` selects the command and the second selects its action. To check progress, use `status` with the same ID. Repeating the start command may submit another job.
+
+```bash
+soundboost master status --track-id 42
+```
+
+When the master is available, download it from SoundBoost and save it as `master.wav`. Compare loudness and true peak with the original, then listen at matched playback volume.
+
+```bash
+soundboost audit "master.wav" --json
+```
+
+## Separate a Studio original
+
+To find an existing Studio original, list ready tracks.
+
+```bash
+soundboost ingest studio-ready
+```
+
+If you need a new upload, use `soundboost ingest studio-upload --url "mix.wav"`. Wait for the original to become ready. Replace `73` with its Studio original ID before starting the split.
+
+```bash
+soundboost studio start-stems 73 --profile standard_4stem
+```
+
+Check the existing job and retrieve the result information.
+
+```bash
+soundboost studio status 73
+soundboost studio get-stems 73
+```
+
+Save the returned stems locally before using the [REAPER importer](/reaper). If a request times out, check the current status before resubmitting.

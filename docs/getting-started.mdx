@@ -1,0 +1,55 @@
+---
+title: "Install the toolkit"
+description: "Run the CLI from a Python virtual environment on Windows, macOS or Linux."
+---
+
+Use Git, Python 3.12 or newer and a terminal. Installation downloads dependencies. Once installed, the local audit works offline, without a SoundBoost account, REAPER or an AI client.
+
+## Get the source
+
+```bash
+git clone https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit.git
+cd Suavecitos-Soundboost.AI-Toolkit
+```
+
+Keep the checkout in place. The editable installation uses this directory, including the bundled REAPER assets.
+
+## Create a virtual environment
+
+<Tabs>
+  <Tab title="Windows PowerShell">
+    ```powershell
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -e .
+    ```
+  </Tab>
+  <Tab title="macOS and Linux">
+    ```bash
+    python3.12 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -e .
+    ```
+  </Tab>
+</Tabs>
+
+If you use a later Python version, substitute its launcher above. In a fresh terminal, repeat the activation step from the checkout.
+
+## Verify the installation
+
+```bash
+soundboost --help
+soundboost audit --help
+```
+
+Look for `audit`, `tags` and `serve-mcp` in the command list. The second command shows the file argument and the `--json` option.
+
+<Accordion title="Optional video support">
+  Install the video extra only if your workflow requires OpenCV and Pillow.
+
+  ```bash
+  python -m pip install -e ".[video]"
+  ```
+</Accordion>
+
+Move to the folder containing your export and [audit your first mix](/first-audit). If the shell cannot find the command, see [troubleshooting](/troubleshooting).
