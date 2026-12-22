@@ -15,6 +15,8 @@ python -m soundboost_toolkit.cli --help
 
 Check for Python 3.12 or newer and a pip path inside `.venv`. If activation is unavailable on Windows, run `.\.venv\Scripts\soundboost.exe --help` directly after installation.
 
+If the module prints help but the shell cannot find the command, compare the launcher path with the active virtual environment. Run `Get-Command soundboost` in PowerShell or `command -v soundboost` in Bash. If the result points to a different installation, reactivate the checkout’s environment and retry `soundboost --help`.
+
 ## The audit fails or sounds wrong
 
 Confirm the file plays locally and contains the full export. Try an uncompressed stereo WAV and quote paths with spaces. If the [report](/first-audit) passes but the mix loses elements in mono, listen to the affected section before relying on the summary flag.
